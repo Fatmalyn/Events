@@ -1,0 +1,44 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Client {
+  id            Int            @id @default(autoincrement())
+  name          String
+  email         String         @unique
+  password      String
+  createdAt     DateTime       @default(now()) @map("created_at")
+  registrations Registration[]
+
+  @@map("clients")
+}
+
+model Event {
+  id            Int            @id @default(autoincrement())
+  title         String
+  description   String?
+  date          DateTime
+  location      String
+  createdAt     DateTime       @default(now()) @map("created_at")
+  registrations Registration[]
+
+  @@map("events")
+}
+
+model Registration {
+  id           Int      @id @default(autoincrement())
+  clientId     Int      @map("client_id")
+  eventId      Int      @map("event_id")
+  registeredAt DateTime @default(now()) @map("registered_at")
+
+  client Client @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  event  Event  @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@unique([clientId, eventId])
+  @@map("registrations")
+}
