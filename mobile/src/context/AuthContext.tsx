@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import { safeAsyncStorage } from '../utils/storage';
 import { setToken, Client } from '../services/api';
 
 interface AuthState {
@@ -28,8 +28,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const loadToken = async () => {
       try {
-        const storedToken = await AsyncStorage.getItem('token');
-        const storedClient = await AsyncStorage.getItem('client');
+        const storedToken = await safeAsyncStorage.getItem('token');
+        const storedClient = await safeAsyncStorage.getItem('client');
         if (storedToken && storedClient) {
           setTokenState(storedToken);
           setClient(JSON.parse(storedClient));
@@ -45,16 +45,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const login = async (newToken: string, newClient: Client) => {
-    await AsyncStorage.setItem('token', newToken);
-    await AsyncStorage.setItem('client', JSON.stringify(newClient));
+    await safeAsyncStorage.setItem('token', newToken);
+    await safeAsyncStorage.setItem('client', JSON.stringify(newClient));
     setTokenState(newToken);
     setClient(newClient);
     setToken(newToken);
   };
 
   const logout = async () => {
-    await AsyncStorage.removeItem('token');
-    await AsyncStorage.removeItem('client');
+    await safeAsyncStorage.removeItem('token');
+    await safeAsyncStorage.removeItem('client');
     setTokenState(null);
     setClient(null);
     setToken(null);

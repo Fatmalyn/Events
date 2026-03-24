@@ -1,5 +1,5 @@
-const API_URL = 'http://10.0.2.2:3001/api'; // Android emulator
-// const API_URL = 'http://localhost:3001/api'; // iOS simulator
+const API_URL = 'http://10.0.2.2:3002/api'; // Android emulator
+// const API_URL = 'http://localhost:3002/api'; // iOS simulator
 
 export interface Event {
   id: number;
